@@ -57,6 +57,11 @@
     variant = "intl";
   };
 
+  programs.xwayland.enable = true; # allows X11 apps to run inside Wayland
+  programs.niri.enable = true; # enabling Niri
+
+  services.flatpak.enable = true; # enabling Flatpak
+
   # Configure console keymap
   console.keyMap = "us-acentos";
 
@@ -87,24 +92,24 @@
     isNormalUser = true;
     description = "William Oliveira";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-      fastfetch
-    ];
   };
-
-  # Install firefox.
-  programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
-  zed-editor
+    git # version control
+    curl # web requests
+    wget # web requests
+    ghostty # terminal
+    foot # backup terminal
+    fastfetch # le cool ascii art
+    zed-editor # text editor
+    floorp-bin # web browser
+    obsidian # note-taking
+    kdePackages.kdenlive # video editor
+    vesktop # discord client
+    steam # game
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -118,10 +123,12 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [
+    22 # ssh
+  ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
